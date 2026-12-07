@@ -1,6 +1,82 @@
 # ELSEWHERE
 
-An independent cultural discovery platform built for curious travelers who want to explore India beyond familiar tourist circuits—crafted as a single-page responsive website in **pure semantic HTML5 and CSS3** with strictly **zero JavaScript**, no JSX/React, no external CSS frameworks, and no build tools.
+An independent India-focused cultural discovery and archaeological storytelling platform—featuring a **Level 1** pure HTML5/CSS3 responsive landing page and a **Level 2** Node.js + Express single-resource CRUD REST API (`/api/destinations`).
+
+---
+
+## Level 2: Node.js + Express REST API (`/api/destinations`)
+
+A self-contained REST API built exclusively with `express` and an in-memory array pre-seeded with 6 real Indian heritage destinations (`Dholavira`, `Sivasagar`, `Bishnupur`, `Chitradurga Fort`, `Majuli`, and `Khasi & Jaintia Hills`).
+
+### Installation & Running Locally
+
+```bash
+npm install
+npm start
+```
+
+The API listens on `http://localhost:3000` by default (override via `PORT=4000 npm start`).
+
+### API Endpoints
+
+| Method | Endpoint | Description | Success Status |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/destinations` | List all destinations (supports `?category=` filter) | `200 OK` |
+| `GET` | `/api/destinations/:id` | Get a single destination by integer ID | `200 OK` / `404` |
+| `POST` | `/api/destinations` | Create a new destination (`name`, `state`, `category`, `title`, `inquiry`) | `201 Created` / `400` |
+| `PUT` | `/api/destinations/:id` | Update one or more fields on an existing destination | `200 OK` / `400` / `404` |
+| `DELETE` | `/api/destinations/:id` | Delete a destination and return the removed object | `200 OK` / `404` |
+
+### Design Decisions
+
+- **In-memory pre-seeded dataset with monotonic IDs:** Keeps the API zero-config with no external database setup; `nextId` increments monotonically (`7`, `8`, ...) so deleted IDs are never reused.
+- **Strict JSON-only responses:** Uses `express.json()` alongside custom malformed-JSON (`400`), unknown-route (`404`), and internal error (`500`) middleware so every endpoint and error case returns `Content-Type: application/json`.
+- **Flexible category & PUT semantics:** `GET /api/destinations?category=` performs case-insensitive substring matching (so `?category=engineering` and `?category=Ancient Engineering` both match), and `PUT /api/destinations/:id` validates and applies partial or full field updates cleanly.
+
+### Copy-Paste `curl` Test Commands
+
+> **Note for Windows PowerShell:** Use `curl.exe` instead of `curl` (since `curl` in PowerShell is an alias for `Invoke-WebRequest`), or run in Git Bash / macOS / Linux.
+
+```bash
+# 1. GET all destinations (200 OK)
+curl.exe -i http://localhost:3000/api/destinations
+
+# 2. GET destinations filtered by category (200 OK)
+curl.exe -i "http://localhost:3000/api/destinations?category=engineering"
+
+# 3. GET single destination by ID (200 OK)
+curl.exe -i http://localhost:3000/api/destinations/1
+
+# 4. POST create a new destination (201 Created)
+curl.exe -i -X POST http://localhost:3000/api/destinations ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\":\"Hampi\",\"state\":\"Karnataka\",\"category\":\"Forgotten Kingdoms\",\"title\":\"Stone Chariots Among Granite Boulders\",\"inquiry\":\"How did the Vijayanagara capital sustain a metropolis of half a million across arid granite hills?\"}"
+
+# 5. PUT update an existing destination (200 OK)
+curl.exe -i -X PUT http://localhost:3000/api/destinations/7 ^
+  -H "Content-Type: application/json" ^
+  -d "{\"title\":\"Vijayanagara Hydraulic & Granite Urbanism\"}"
+
+# 6. DELETE a destination (200 OK)
+curl.exe -i -X DELETE http://localhost:3000/api/destinations/7
+
+# 7. GET missing destination ID (404 Not Found)
+curl.exe -i http://localhost:3000/api/destinations/999
+
+# 8. POST missing required fields (400 Bad Request)
+curl.exe -i -X POST http://localhost:3000/api/destinations ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\":\"Incomplete\"}"
+
+# 9. Unknown route global fallback (404 Not Found JSON)
+curl.exe -i http://localhost:3000/api/unknown
+```
+
+---
+
+## Level 1: Static Landing Page (HTML5 & CSS3)
+
+Crafted as a single-page responsive website in **pure semantic HTML5 and CSS3** with strictly **zero JavaScript**, no JSX/React, no external CSS frameworks, and no build tools.
 
 ## Live Demo & Deployment
 

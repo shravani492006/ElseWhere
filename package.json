@@ -1,0 +1,21 @@
+{
+  "name": "elsewhere-api",
+  "version": "1.0.0",
+  "description": "ELSEWHERE — India-focused cultural discovery and archaeological storytelling REST API (Level 2: Single Resource CRUD)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "elsewhere",
+    "express",
+    "rest-api",
+    "crud",
+    "heritage",
+    "india"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
