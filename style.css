@@ -1,0 +1,929 @@
+/* ==========================================================================
+   ELSEWHERE — Deccan Terracotta & Indigo Editorial Stylesheet
+   Pure CSS3 | Zero JavaScript | Zero Frameworks | Mobile-first (375px -> 1280px+)
+   ========================================================================== */
+
+:root {
+  /* Deccan Terracotta & Indigo Palette */
+  --bg-page: #FAF6F0;
+  --bg-card: #FFFFFF;
+  --bg-tint: #F1E8DC;
+  --text-primary: #1E1B18;
+  --text-muted: #57504A;
+  --accent-indigo: #23395B;
+  --accent-terracotta: #B85032;
+  --border-hairline: #E2D6C5;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Fluid Layout */
+  --container-max: 1200px;
+  --gutter: clamp(1rem, 3.5vw, 2.25rem);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+}
+
+/* 1. Reset & Base Safeguards (Zero Overflow)
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 3px;
+}
+
+/* Accessible Visually-Hidden Pattern (NOT display: none) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background-color: var(--accent-indigo);
+  color: var(--bg-card);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* 2. Sticky Minimalist Header (Single horizontal row at 375px)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+}
+
+.brand-wordmark {
+  flex-shrink: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 3.2vw, 1.375rem);
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  color: var(--accent-indigo);
+  line-height: 1;
+  padding-block: 0.5rem;
+}
+
+.site-nav {
+  min-width: 0;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.8vw, 1.85rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(0.8125rem, 2.2vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--accent-terracotta);
+}
+
+/* 3. Atmospheric Editorial Hero (1-col mobile -> 2-col desktop 960px+)
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: clamp(2.25rem, 5.5vw, 4.75rem) clamp(2.75rem, 6vw, 4.75rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.eyebrow,
+.section-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.9rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 5.8vw, 3.95rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+}
+
+.hero-lead {
+  font-size: clamp(0.98rem, 1.35vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 56ch;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--accent-indigo);
+  color: var(--bg-card);
+  border-color: var(--accent-indigo);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--accent-indigo);
+  border-color: var(--accent-indigo);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--bg-tint);
+  color: var(--text-primary);
+}
+
+.hero-visual {
+  width: 100%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: clamp(0.75rem, 2vw, 1.125rem);
+  box-shadow: 0 10px 28px rgba(30, 27, 24, 0.06);
+}
+
+.hero-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-tint);
+}
+
+.hero-img {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  display: block;
+}
+
+.hero-location-pill {
+  position: absolute;
+  left: 0.875rem;
+  bottom: 0.875rem;
+  max-width: calc(100% - 1.75rem);
+  padding: 0.45rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(35, 57, 91, 0.92);
+  color: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  box-shadow: 0 6px 16px rgba(30, 27, 24, 0.24);
+}
+
+.hero-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.875rem;
+  margin-top: 0.875rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.caption-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-terracotta);
+}
+
+/* Pure-CSS Hero Keyframe Animations (Reduced-Motion Safe) */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenBurnsAmbient {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pillFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content .eyebrow {
+    animation: fadeRise 0.65s ease-out 0.1s both;
+  }
+
+  .hero-content .hero-title {
+    animation: fadeRise 0.65s ease-out 0.2s both;
+  }
+
+  .hero-content .hero-lead {
+    animation: fadeRise 0.65s ease-out 0.3s both;
+  }
+
+  .hero-content .hero-actions {
+    animation: fadeRise 0.65s ease-out 0.4s both;
+  }
+
+  .hero-img {
+    animation: kenBurnsAmbient 14s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hero-location-pill {
+    animation: pillFloat 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+/* 4. Shared Section Headings
+   -------------------------------------------------------------------------- */
+.section-header,
+.compass-header {
+  max-width: 66ch;
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 4vw, 2.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 0.85rem;
+}
+
+.section-intro {
+  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+  color: var(--text-muted);
+}
+
+/* 5. Interactive Discovery Compass (Pure CSS Radio + :has() Filtering)
+   -------------------------------------------------------------------------- */
+.discovery-section {
+  background-color: var(--bg-tint);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  padding-block: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+.compass-controls {
+  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.compass-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+
+.compass-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.15s ease;
+}
+
+.compass-pill:hover {
+  border-color: var(--accent-terracotta);
+  transform: translateY(-1px);
+}
+
+/* Active Pill States via :has() in Deep Indigo (#23395B) */
+.discovery-section:has(#filter-all:checked) label[for="filter-all"],
+.discovery-section:has(#filter-engineering:checked) label[for="filter-engineering"],
+.discovery-section:has(#filter-living:checked) label[for="filter-living"],
+.discovery-section:has(#filter-kingdoms:checked) label[for="filter-kingdoms"] {
+  background-color: var(--accent-indigo);
+  border-color: var(--accent-indigo);
+  color: var(--bg-card);
+  box-shadow: 0 3px 12px rgba(35, 57, 91, 0.2);
+}
+
+/* Keyboard Focus Ring on Label when sr-only Radio is Focused */
+.discovery-section:has(#filter-all:focus-visible) label[for="filter-all"],
+.discovery-section:has(#filter-engineering:focus-visible) label[for="filter-engineering"],
+.discovery-section:has(#filter-living:focus-visible) label[for="filter-living"],
+.discovery-section:has(#filter-kingdoms:focus-visible) label[for="filter-kingdoms"] {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 3px;
+}
+
+/* Dynamic Pure-CSS Compass Status Caption */
+.compass-status {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.status-msg {
+  display: none;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.status-msg strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.discovery-section:has(#filter-all:checked) .status-all,
+.discovery-section:has(#filter-engineering:checked) .status-engineering,
+.discovery-section:has(#filter-living:checked) .status-living,
+.discovery-section:has(#filter-kingdoms:checked) .status-kingdoms {
+  display: block;
+}
+
+/* Pure CSS Card Filtering via :has() */
+.discovery-section:has(#filter-engineering:checked) .story-card:not([data-category~="engineering"]),
+.discovery-section:has(#filter-living:checked) .story-card:not([data-category~="living"]),
+.discovery-section:has(#filter-kingdoms:checked) .story-card:not([data-category~="kingdoms"]) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .discovery-section:has(#filter-engineering:checked) .story-card[data-category~="engineering"],
+  .discovery-section:has(#filter-living:checked) .story-card[data-category~="living"],
+  .discovery-section:has(#filter-kingdoms:checked) .story-card[data-category~="kingdoms"] {
+    animation: fadeRise 0.3s ease-out;
+  }
+}
+
+/* 6. Curated Destination Cards Grid (1 col -> 2 cols @640px -> 3 cols @960px+)
+   -------------------------------------------------------------------------- */
+.stories-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.story-card:hover {
+  border-color: var(--accent-terracotta);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(30, 27, 24, 0.08);
+}
+
+.card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-tint);
+  border-bottom: 1px solid var(--border-hairline);
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.card-img {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.story-card:hover .card-img {
+  transform: scale(1.03);
+}
+
+/* Destination-specific crop focal points */
+.card-img[src$="dholavira.jpg"] {
+  object-position: center 48%;
+}
+
+.card-img[src$="sivasagar.jpg"] {
+  object-position: center 42%;
+}
+
+.card-img[src$="bishnupur.jpg"] {
+  object-position: center 32%;
+}
+
+.card-img[src$="chitradurga.jpg"] {
+  object-position: center 38%;
+}
+
+.card-img[src$="majuli.jpg"] {
+  object-position: center 56%;
+}
+
+.card-img[src$="meghalaya.jpg"] {
+  object-position: center 45%;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1.25rem 1.25rem 1.35rem;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.card-badge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.card-state {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-indigo);
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  padding: 0.15rem 0.65rem;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.2vw, 1.625rem);
+  line-height: 1.18;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.card-location {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent-indigo);
+  margin-bottom: 0.9rem;
+}
+
+.card-question {
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+}
+
+/* Interactive <details> / <summary> Progressive Disclosure */
+.card-details {
+  margin-top: auto;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 0.65rem;
+}
+
+.details-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding-block: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent-indigo);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s ease;
+}
+
+.details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.details-summary:hover {
+  color: var(--accent-terracotta);
+}
+
+.summary-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-page);
+}
+
+.summary-icon::before,
+.summary-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 1.5px;
+  background-color: var(--accent-indigo);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.summary-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.card-details[open] .summary-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+
+.card-details[open] .details-summary {
+  color: var(--accent-terracotta);
+}
+
+.details-panel {
+  margin-top: 0.65rem;
+  padding: 0.95rem 1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.clue-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.clue-item dt {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.2rem;
+}
+
+.clue-item dd {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+/* 7. 5-Step Research & Trust Strip (Method)
+   -------------------------------------------------------------------------- */
+.method-section {
+  padding-block: clamp(3rem, 7vw, 5.25rem);
+}
+
+.method-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+}
+
+.method-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.25rem;
+  transition: border-color 0.2s ease;
+}
+
+.method-card:hover {
+  border-color: var(--accent-terracotta);
+}
+
+.method-step-num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.85rem;
+}
+
+.method-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 0.55rem;
+}
+
+.method-desc {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+/* 8. Editorial Footer (Deep Indigo #23395B + Warm Ivory)
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--accent-indigo);
+  color: var(--bg-page);
+  padding-block: 2.5rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.footer-brand .brand-wordmark {
+  color: var(--bg-card);
+  padding-block: 0;
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.footer-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--bg-page);
+  margin-bottom: 0.25rem;
+}
+
+.footer-track {
+  font-size: 0.8125rem;
+  color: rgba(250, 246, 240, 0.82);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--bg-page);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  color: var(--bg-card);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   9. Responsive Breakpoints
+   ========================================================================== */
+
+/* 640px+: 2-column Stories & Method grids, horizontal footer */
+@media (min-width: 640px) {
+  .stories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .method-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* 840px+: 3-column Method grid on tablets */
+@media (min-width: 840px) {
+  .method-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 960px+: 2-column Hero & 3-column Stories grid */
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+
+  .stories-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 1120px+: Full 5-column Method strip on Desktop (1280px+) */
+@media (min-width: 1120px) {
+  .method-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
