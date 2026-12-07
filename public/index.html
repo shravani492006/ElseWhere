@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELSEWHERE — Discover India. Beyond the Familiar.</title>
+  <meta name="description" content="ELSEWHERE is an independent India-focused cultural discovery and archaeological storytelling platform backed by a persistent SQLite database.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2323395B'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23B85032' stroke-width='2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23FAF6F0'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Minimalist Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" aria-label="ELSEWHERE home">ELSEWHERE</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#archive" class="nav-link">Stories</a></li>
+          <li><a href="#method" class="nav-link">Method</a></li>
+          <li>
+            <button type="button" id="open-add-btn" class="btn-header-add">+ Add Destination</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Compact Editorial Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">INDIA / LIVING ARCHIVE / SQLITE EDITION</p>
+          <h1 id="hero-heading" class="hero-title">Discover India. <em>Beyond the familiar.</em></h1>
+          <p class="hero-lead">
+            Explore India's lesser-known archaeological wonders, regional craft traditions, and forgotten kingdoms—now backed by a persistent SQLite archive where field researchers can curate, edit, and preserve entries across sessions.
+          </p>
+          <div class="hero-actions">
+            <a href="#archive" class="btn btn-primary">Explore Destinations</a>
+            <button type="button" id="hero-add-btn" class="btn btn-secondary">+ Contribute a Site</button>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="hero-media-frame">
+            <img class="hero-img" src="images/hero-india.jpg" alt="Carved sandstone terraces and stepped stone colonnade of Rani ki Vav stepwell in western India" width="1280" height="800">
+            <span class="hero-location-pill">Featured: Deccan &amp; Western Stepwells</span>
+          </div>
+          <figcaption class="hero-caption">
+            <span class="caption-label">FIELD FOLIO / PERSISTENT ARCHIVE</span>
+            <span>Every addition, edit, and removal is validated server-side and persisted to SQLite.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive Category Filter & Curated Archive -->
+    <section id="archive" class="discovery-section" aria-labelledby="archive-heading">
+      <div class="container">
+        <header class="compass-header">
+          <div class="compass-intro">
+            <p class="section-eyebrow">CURATED FIELD ARCHIVE</p>
+            <h2 id="archive-heading" class="section-title">Filter by historical inquiry.</h2>
+            <p class="section-intro">
+              Select a research lens below or add a new heritage destination directly to the database.
+            </p>
+          </div>
+        </header>
+
+        <!-- Category Filter Pills -->
+        <div class="compass-controls">
+          <div class="compass-pills" role="group" aria-label="Filter destinations by category">
+            <button type="button" class="compass-pill is-active" data-category="All" aria-pressed="true">All Destinations</button>
+            <button type="button" class="compass-pill" data-category="Ancient Engineering" aria-pressed="false">Ancient Engineering</button>
+            <button type="button" class="compass-pill" data-category="Living Traditions" aria-pressed="false">Living Traditions</button>
+            <button type="button" class="compass-pill" data-category="Forgotten Kingdoms" aria-pressed="false">Forgotten Kingdoms</button>
+          </div>
+          <div class="compass-status">
+            <p id="collection-summary" class="status-msg" aria-live="polite">Loading destinations from database...</p>
+          </div>
+        </div>
+
+        <!-- Inline API Feedback Banner -->
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Dynamic Cards Grid -->
+        <div id="destinations-grid" class="stories-grid" aria-busy="false"></div>
+      </div>
+    </section>
+
+    <!-- 5-Step Research & Trust Strip -->
+    <section id="method" class="method-section" aria-labelledby="method-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">RESEARCH &amp; TRUST ARCHITECTURE</p>
+          <h2 id="method-heading" class="section-title">How every ELSEWHERE dossier is verified.</h2>
+          <p class="section-intro">
+            Every record stored in our SQLite archive pairs an opening inquiry question with primary source verification and seasonal field context.
+          </p>
+        </header>
+
+        <ol class="method-grid">
+          <li class="method-card">
+            <p class="method-step-num">01</p>
+            <h3 class="method-title">Scholarly Consultation</h3>
+            <p class="method-desc">We begin with regional histories, architectural historians, and university monographs rather than aggregated travel blogs.</p>
+          </li>
+          <li class="method-card">
+            <p class="method-step-num">02</p>
+            <h3 class="method-title">Primary ASI / IGNCA Check</h3>
+            <p class="method-desc">Dates, materials, and strata are checked against Archaeological Survey of India reports, epigraphy, and IGNCA archives.</p>
+          </li>
+          <li class="method-card">
+            <p class="method-step-num">03</p>
+            <h3 class="method-title">Inquiry-First Framing</h3>
+            <p class="method-desc">Each site opens with a historical or ecological question so undecided travelers explore India by curiosity.</p>
+          </li>
+          <li class="method-card">
+            <p class="method-step-num">04</p>
+            <h3 class="method-title">Validated Storage</h3>
+            <p class="method-desc">Every submission is checked against length, text, and category rules before committing to SQLite.</p>
+          </li>
+          <li class="method-card">
+            <p class="method-step-num">05</p>
+            <h3 class="method-title">Evidence vs. Legend</h3>
+            <p class="method-desc">Where oral memory diverges from excavated chronology, we separate verifiable archaeology from living folklore.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Destination Modal Dialog -->
+  <dialog id="destination-dialog" class="modal-dialog" aria-labelledby="dialog-title">
+    <form id="destination-form" class="modal-form" method="dialog" novalidate>
+      <div class="modal-header">
+        <div>
+          <p class="section-eyebrow modal-eyebrow">ARCHIVE EDITOR</p>
+          <h2 id="dialog-title" class="modal-title">Add Destination</h2>
+        </div>
+        <button type="button" id="close-dialog-btn" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div id="form-error" class="form-error" role="alert" hidden></div>
+      <input type="hidden" id="field-id" name="id">
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="field-name">Destination Name <span class="req">*</span></label>
+          <input type="text" id="field-name" name="name" required minlength="2" maxlength="100" placeholder="e.g., Hampi">
+        </div>
+
+        <div class="form-field">
+          <label for="field-state">State / Region <span class="req">*</span></label>
+          <input type="text" id="field-state" name="state" required minlength="2" maxlength="60" placeholder="e.g., Karnataka">
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="field-category">Curiosity Category <span class="req">*</span></label>
+          <select id="field-category" name="category" required>
+            <option value="">Select a category...</option>
+            <option value="Ancient Engineering">Ancient Engineering</option>
+            <option value="Living Traditions">Living Traditions</option>
+            <option value="Forgotten Kingdoms">Forgotten Kingdoms</option>
+          </select>
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="field-title">Editorial Story Title <span class="req">*</span></label>
+          <input type="text" id="field-title" name="title" required minlength="4" maxlength="140" placeholder="e.g., Stone Chariots Among Granite Boulders">
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="field-inquiry">Opening Inquiry Question <span class="req">*</span></label>
+          <textarea id="field-inquiry" name="inquiry" rows="2" required minlength="10" maxlength="500" placeholder="How did the Vijayanagara capital sustain a metropolis across arid granite hills?"></textarea>
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="field-clue">Archaeological Clue / Verified Fact <span class="req">*</span></label>
+          <textarea id="field-clue" name="archaeological_clue" rows="3" required minlength="10" maxlength="1000" placeholder="Verified architectural or archaeological evidence from primary surveys..."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="field-season">Best Season to Visit <span class="req">*</span></label>
+          <input type="text" id="field-season" name="best_season" required minlength="3" maxlength="120" placeholder="e.g., October to February">
+        </div>
+
+        <div class="form-field">
+          <label for="field-source">Primary Source <span class="req">*</span></label>
+          <input type="text" id="field-source" name="primary_source" required minlength="3" maxlength="200" placeholder="e.g., ASI Hampi Excavations">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="cancel-dialog-btn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="submit-dialog-btn" class="btn btn-primary">Save Destination</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand-wordmark">ELSEWHERE</a>
+        <p class="footer-tagline">Discover India. Beyond the familiar.</p>
+        <p class="footer-track">Level 3 Full-Stack Track &middot; Node.js, Express &amp; SQLite</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#archive">Stories</a>
+        <a href="#method">Method</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+

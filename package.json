@@ -1,7 +1,7 @@
 {
-  "name": "elsewhere-api",
+  "name": "elsewhere-fullstack",
   "version": "1.0.0",
-  "description": "ELSEWHERE — India-focused cultural discovery and archaeological storytelling REST API (Level 2: Single Resource CRUD)",
+  "description": "ELSEWHERE — Full-stack India-focused cultural discovery and archaeological storytelling application (Level 3: Express + SQLite CRUD)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -16,6 +16,8 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "express": "^4.22.3"
+    "express": "^4.22.3",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1"
   }
 }

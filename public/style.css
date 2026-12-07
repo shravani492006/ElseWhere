@@ -1,10 +1,9 @@
 /* ==========================================================================
-   ELSEWHERE — Deccan Terracotta & Indigo Editorial Stylesheet
-   Pure CSS3 | Zero JavaScript | Zero Frameworks | Mobile-first (375px -> 1280px+)
+   ELSEWHERE — Deccan Terracotta & Indigo Full-Stack Stylesheet
+   Mobile-first (375px -> 1280px+) | Zero horizontal overflow
    ========================================================================== */
 
 :root {
-  /* Deccan Terracotta & Indigo Palette */
   --bg-page: #FAF6F0;
   --bg-card: #FFFFFF;
   --bg-tint: #F1E8DC;
@@ -13,12 +12,14 @@
   --accent-indigo: #23395B;
   --accent-terracotta: #B85032;
   --border-hairline: #E2D6C5;
+  --danger: #9B2C2C;
+  --danger-bg: #FDF2F2;
+  --success: #22543D;
+  --success-bg: #F0FFF4;
 
-  /* Typography */
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Fluid Layout */
   --container-max: 1200px;
   --gutter: clamp(1rem, 3.5vw, 2.25rem);
   --radius-sm: 4px;
@@ -26,8 +27,6 @@
   --radius-pill: 999px;
 }
 
-/* 1. Reset & Base Safeguards (Zero Overflow)
-   -------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -62,11 +61,9 @@ body {
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-img,
-svg {
+img {
   max-width: 100%;
   height: auto;
   display: block;
@@ -80,38 +77,24 @@ p,
 figure,
 ol,
 dl,
-dd,
-fieldset {
+dd {
   margin: 0;
-}
-
-fieldset {
-  border: 0;
-  padding: 0;
-  min-width: 0;
 }
 
 a {
   color: inherit;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent-terracotta);
-  outline-offset: 3px;
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
-/* Accessible Visually-Hidden Pattern (NOT display: none) */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 2px;
 }
 
 .skip-link {
@@ -139,13 +122,13 @@ a {
   padding-inline: var(--gutter);
 }
 
-/* 2. Sticky Minimalist Header (Single horizontal row at 375px)
+/* Sticky Header (Fits cleanly on one row at 375px)
    -------------------------------------------------------------------------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(250, 246, 240, 0.94);
+  background-color: rgba(250, 246, 240, 0.95);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-hairline);
@@ -155,7 +138,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
   min-height: 3.75rem;
 }
 
@@ -163,8 +146,8 @@ a {
   flex-shrink: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(1.05rem, 3.2vw, 1.375rem);
-  letter-spacing: 0.16em;
+  font-size: clamp(1rem, 3vw, 1.375rem);
+  letter-spacing: 0.14em;
   text-decoration: none;
   color: var(--accent-indigo);
   line-height: 1;
@@ -178,7 +161,7 @@ a {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 2.8vw, 1.85rem);
+  gap: clamp(0.5rem, 2.2vw, 1.5rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -188,9 +171,8 @@ a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: clamp(0.8125rem, 2.2vw, 0.9rem);
+  font-size: clamp(0.78rem, 2vw, 0.9rem);
   font-weight: 500;
-  letter-spacing: 0.03em;
   color: var(--text-muted);
   text-decoration: none;
   white-space: nowrap;
@@ -202,16 +184,38 @@ a {
   color: var(--accent-terracotta);
 }
 
-/* 3. Atmospheric Editorial Hero (1-col mobile -> 2-col desktop 960px+)
+.btn-header-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-indigo);
+  background-color: var(--accent-indigo);
+  color: var(--bg-card);
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-header-add:hover {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+}
+
+/* Compact Editorial Hero
    -------------------------------------------------------------------------- */
 .hero {
-  padding-block: clamp(2.25rem, 5.5vw, 4.75rem) clamp(2.75rem, 6vw, 4.75rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: clamp(1.75rem, 4.5vw, 3.5rem);
   align-items: center;
 }
 
@@ -222,17 +226,17 @@ a {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-terracotta);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(2.25rem, 5.8vw, 3.95rem);
+  font-size: clamp(2.2rem, 5.5vw, 3.75rem);
   line-height: 1.06;
   letter-spacing: -0.015em;
   color: var(--text-primary);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
 }
 
 .hero-title em {
@@ -242,17 +246,17 @@ a {
 }
 
 .hero-lead {
-  font-size: clamp(0.98rem, 1.35vw, 1.125rem);
-  line-height: 1.7;
+  font-size: clamp(0.975rem, 1.3vw, 1.1rem);
+  line-height: 1.68;
   color: var(--text-muted);
   max-width: 56ch;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.875rem;
+  gap: 0.75rem;
 }
 
 .btn {
@@ -260,13 +264,14 @@ a {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.75rem 1.375rem;
+  padding: 0.7rem 1.3rem;
   border-radius: var(--radius-sm);
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
   border: 1px solid transparent;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn:hover {
@@ -302,8 +307,8 @@ a {
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  padding: clamp(0.75rem, 2vw, 1.125rem);
-  box-shadow: 0 10px 28px rgba(30, 27, 24, 0.06);
+  padding: clamp(0.75rem, 2vw, 1rem);
+  box-shadow: 0 10px 26px rgba(30, 27, 24, 0.06);
 }
 
 .hero-media-frame {
@@ -317,11 +322,9 @@ a {
 
 .hero-img {
   width: 100%;
-  max-width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 58%;
-  display: block;
 }
 
 .hero-location-pill {
@@ -329,27 +332,24 @@ a {
   left: 0.875rem;
   bottom: 0.875rem;
   max-width: calc(100% - 1.75rem);
-  padding: 0.45rem 0.875rem;
+  padding: 0.4rem 0.85rem;
   border-radius: var(--radius-pill);
   background-color: rgba(35, 57, 91, 0.92);
   color: var(--bg-card);
   border: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
   line-height: 1.3;
-  box-shadow: 0 6px 16px rgba(30, 27, 24, 0.24);
 }
 
 .hero-caption {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding-top: 0.875rem;
-  margin-top: 0.875rem;
+  padding-top: 0.8rem;
+  margin-top: 0.8rem;
   border-top: 1px solid var(--border-hairline);
   font-size: 0.8125rem;
-  line-height: 1.5;
   color: var(--text-muted);
 }
 
@@ -360,109 +360,44 @@ a {
   color: var(--accent-terracotta);
 }
 
-/* Pure-CSS Hero Keyframe Animations (Reduced-Motion Safe) */
-@keyframes fadeRise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes kenBurnsAmbient {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes pillFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-content .eyebrow {
-    animation: fadeRise 0.65s ease-out 0.1s both;
-  }
-
-  .hero-content .hero-title {
-    animation: fadeRise 0.65s ease-out 0.2s both;
-  }
-
-  .hero-content .hero-lead {
-    animation: fadeRise 0.65s ease-out 0.3s both;
-  }
-
-  .hero-content .hero-actions {
-    animation: fadeRise 0.65s ease-out 0.4s both;
-  }
-
-  .hero-img {
-    animation: kenBurnsAmbient 14s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .hero-location-pill {
-    animation: pillFloat 4.5s ease-in-out infinite;
-    will-change: transform;
-  }
-}
-
-/* 4. Shared Section Headings
+/* Archive & Filter Controls
    -------------------------------------------------------------------------- */
 .section-header,
 .compass-header {
-  max-width: 66ch;
-  margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+  max-width: 64ch;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
 .section-title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(1.85rem, 4vw, 2.8rem);
+  font-size: clamp(1.8rem, 3.8vw, 2.7rem);
   line-height: 1.12;
-  letter-spacing: -0.01em;
   color: var(--text-primary);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
 .section-intro {
-  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
   color: var(--text-muted);
 }
 
-/* 5. Interactive Discovery Compass (Pure CSS Radio + :has() Filtering)
-   -------------------------------------------------------------------------- */
 .discovery-section {
   background-color: var(--bg-tint);
   border-top: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
-  padding-block: clamp(2.75rem, 6vw, 4.75rem);
+  padding-block: clamp(2.5rem, 5.5vw, 4.5rem);
 }
 
 .compass-controls {
-  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
 }
 
 .compass-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.625rem;
-  margin-bottom: 1rem;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
 }
 
 .compass-pill {
@@ -478,75 +413,51 @@ a {
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  user-select: none;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .compass-pill:hover {
   border-color: var(--accent-terracotta);
-  transform: translateY(-1px);
 }
 
-/* Active Pill States via :has() in Deep Indigo (#23395B) */
-.discovery-section:has(#filter-all:checked) label[for="filter-all"],
-.discovery-section:has(#filter-engineering:checked) label[for="filter-engineering"],
-.discovery-section:has(#filter-living:checked) label[for="filter-living"],
-.discovery-section:has(#filter-kingdoms:checked) label[for="filter-kingdoms"] {
+.compass-pill.is-active {
   background-color: var(--accent-indigo);
   border-color: var(--accent-indigo);
   color: var(--bg-card);
-  box-shadow: 0 3px 12px rgba(35, 57, 91, 0.2);
 }
 
-/* Keyboard Focus Ring on Label when sr-only Radio is Focused */
-.discovery-section:has(#filter-all:focus-visible) label[for="filter-all"],
-.discovery-section:has(#filter-engineering:focus-visible) label[for="filter-engineering"],
-.discovery-section:has(#filter-living:focus-visible) label[for="filter-living"],
-.discovery-section:has(#filter-kingdoms:focus-visible) label[for="filter-kingdoms"] {
-  outline: 2px solid var(--accent-terracotta);
-  outline-offset: 3px;
-}
-
-/* Dynamic Pure-CSS Compass Status Caption */
 .compass-status {
   padding-top: 0.75rem;
   border-top: 1px solid var(--border-hairline);
 }
 
 .status-msg {
-  display: none;
   font-size: 0.875rem;
   color: var(--text-muted);
 }
 
-.status-msg strong {
-  color: var(--text-primary);
-  font-weight: 600;
+.status-banner {
+  margin-bottom: 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
-.discovery-section:has(#filter-all:checked) .status-all,
-.discovery-section:has(#filter-engineering:checked) .status-engineering,
-.discovery-section:has(#filter-living:checked) .status-living,
-.discovery-section:has(#filter-kingdoms:checked) .status-kingdoms {
-  display: block;
+.status-banner.is-success {
+  background-color: var(--success-bg);
+  border-color: #9AE6B4;
+  color: var(--success);
 }
 
-/* Pure CSS Card Filtering via :has() */
-.discovery-section:has(#filter-engineering:checked) .story-card:not([data-category~="engineering"]),
-.discovery-section:has(#filter-living:checked) .story-card:not([data-category~="living"]),
-.discovery-section:has(#filter-kingdoms:checked) .story-card:not([data-category~="kingdoms"]) {
-  display: none;
+.status-banner.is-error {
+  background-color: var(--danger-bg);
+  border-color: #FEB2B2;
+  color: var(--danger);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .discovery-section:has(#filter-engineering:checked) .story-card[data-category~="engineering"],
-  .discovery-section:has(#filter-living:checked) .story-card[data-category~="living"],
-  .discovery-section:has(#filter-kingdoms:checked) .story-card[data-category~="kingdoms"] {
-    animation: fadeRise 0.3s ease-out;
-  }
-}
-
-/* 6. Curated Destination Cards Grid (1 col -> 2 cols @640px -> 3 cols @960px+)
+/* Destination Cards Grid (align-items: start prevents sibling stretching)
    -------------------------------------------------------------------------- */
 .stories-grid {
   display: grid;
@@ -562,13 +473,12 @@ a {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .story-card:hover {
   border-color: var(--accent-terracotta);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 26px rgba(30, 27, 24, 0.08);
+  box-shadow: 0 8px 22px rgba(30, 27, 24, 0.07);
 }
 
 .card-media {
@@ -577,54 +487,24 @@ a {
   background-color: var(--bg-tint);
   border-bottom: 1px solid var(--border-hairline);
   overflow: hidden;
-  font-size: 0.8125rem;
-  color: var(--text-muted);
 }
 
 .card-img {
   width: 100%;
-  max-width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.35s ease;
 }
 
 .story-card:hover .card-img {
   transform: scale(1.03);
 }
 
-/* Destination-specific crop focal points */
-.card-img[src$="dholavira.jpg"] {
-  object-position: center 48%;
-}
-
-.card-img[src$="sivasagar.jpg"] {
-  object-position: center 42%;
-}
-
-.card-img[src$="bishnupur.jpg"] {
-  object-position: center 32%;
-}
-
-.card-img[src$="chitradurga.jpg"] {
-  object-position: center 38%;
-}
-
-.card-img[src$="majuli.jpg"] {
-  object-position: center 56%;
-}
-
-.card-img[src$="meghalaya.jpg"] {
-  object-position: center 45%;
-}
-
 .card-body {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
-  padding: 1.25rem 1.25rem 1.35rem;
+  padding: 1.25rem;
 }
 
 .card-meta {
@@ -657,7 +537,7 @@ a {
 .card-title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(1.4rem, 2.2vw, 1.625rem);
+  font-size: clamp(1.38rem, 2.2vw, 1.6rem);
   line-height: 1.18;
   color: var(--text-primary);
   margin-bottom: 0.25rem;
@@ -667,21 +547,19 @@ a {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--accent-indigo);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .card-question {
   font-size: 0.9375rem;
   line-height: 1.58;
   color: var(--text-muted);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
 }
 
-/* Interactive <details> / <summary> Progressive Disclosure */
 .card-details {
-  margin-top: auto;
   border-top: 1px solid var(--border-hairline);
-  padding-top: 0.65rem;
+  padding-top: 0.6rem;
 }
 
 .details-summary {
@@ -690,21 +568,19 @@ a {
   justify-content: space-between;
   gap: 0.75rem;
   min-height: 44px;
-  padding-block: 0.35rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
   color: var(--accent-indigo);
   cursor: pointer;
   list-style: none;
-  transition: color 0.2s ease;
 }
 
 .details-summary::-webkit-details-marker {
   display: none;
 }
 
-.details-summary:hover {
+.details-summary:hover,
+.card-details[open] .details-summary {
   color: var(--accent-terracotta);
 }
 
@@ -728,7 +604,6 @@ a {
   height: 1.5px;
   background-color: var(--accent-indigo);
   transform: translate(-50%, -50%);
-  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .summary-icon::after {
@@ -736,17 +611,12 @@ a {
 }
 
 .card-details[open] .summary-icon::after {
-  transform: translate(-50%, -50%) rotate(0deg);
-  opacity: 0;
-}
-
-.card-details[open] .details-summary {
-  color: var(--accent-terracotta);
+  display: none;
 }
 
 .details-panel {
-  margin-top: 0.65rem;
-  padding: 0.95rem 1rem;
+  margin-top: 0.6rem;
+  padding: 0.9rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
@@ -754,7 +624,7 @@ a {
 
 .clue-list {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 .clue-item dt {
@@ -763,19 +633,65 @@ a {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-terracotta);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 
 .clue-item dd {
-  font-size: 0.875rem;
+  font-size: 0.865rem;
   line-height: 1.55;
   color: var(--text-primary);
 }
 
-/* 7. 5-Step Research & Trust Strip (Method)
+.card-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.btn-card {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-page);
+  color: var(--accent-indigo);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-card:hover {
+  border-color: var(--accent-indigo);
+  background-color: var(--bg-tint);
+}
+
+.btn-card-delete {
+  color: var(--danger);
+}
+
+.btn-card-delete:hover {
+  border-color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  background-color: var(--bg-card);
+  border: 1px dashed var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* 5-Step Research & Trust Strip
    -------------------------------------------------------------------------- */
 .method-section {
-  padding-block: clamp(3rem, 7vw, 5.25rem);
+  padding-block: clamp(2.75rem, 6.5vw, 5rem);
 }
 
 .method-grid {
@@ -783,66 +699,174 @@ a {
   padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.125rem;
+  gap: 1.1rem;
 }
 
 .method-card {
-  display: flex;
-  flex-direction: column;
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  padding: 1.35rem 1.25rem;
-  transition: border-color 0.2s ease;
-}
-
-.method-card:hover {
-  border-color: var(--accent-terracotta);
+  padding: 1.3rem 1.2rem;
 }
 
 .method-step-num {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.65rem;
+  font-size: 1.6rem;
   line-height: 1;
   color: var(--accent-terracotta);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.8rem;
 }
 
 .method-title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   line-height: 1.2;
-  color: var(--text-primary);
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.5rem;
 }
 
 .method-desc {
   font-size: 0.9rem;
-  line-height: 1.58;
   color: var(--text-muted);
 }
 
-/* 8. Editorial Footer (Deep Indigo #23395B + Warm Ivory)
+/* Modal Dialog (Add & Edit Form)
+   -------------------------------------------------------------------------- */
+.modal-dialog {
+  width: min(100% - 1.5rem, 640px);
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: 0 24px 48px rgba(30, 27, 24, 0.24);
+  overflow-y: auto;
+}
+
+.modal-dialog::backdrop {
+  background-color: rgba(30, 27, 24, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.modal-form {
+  padding: clamp(1.25rem, 3.5vw, 1.75rem);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.modal-eyebrow {
+  margin-bottom: 0.25rem;
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.modal-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.form-error {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-bg);
+  border: 1px solid #FEB2B2;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.95rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.req {
+  color: var(--accent-terracotta);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--accent-indigo);
+  background-color: var(--bg-card);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* Footer
    -------------------------------------------------------------------------- */
 .site-footer {
   background-color: var(--accent-indigo);
   color: var(--bg-page);
-  padding-block: 2.5rem;
+  padding-block: 2.25rem;
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .footer-brand .brand-wordmark {
   color: var(--bg-card);
   padding-block: 0;
   display: inline-block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
 }
 
 .footer-tagline {
@@ -850,8 +874,7 @@ a {
   font-style: italic;
   font-weight: 600;
   font-size: 1.15rem;
-  color: var(--bg-page);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .footer-track {
@@ -872,21 +895,15 @@ a {
   font-size: 0.875rem;
   color: var(--bg-page);
   text-decoration: none;
-  transition: color 0.2s ease;
 }
 
-.footer-nav a:hover,
-.footer-nav a:focus-visible {
-  color: var(--bg-card);
+.footer-nav a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-/* ==========================================================================
-   9. Responsive Breakpoints
-   ========================================================================== */
-
-/* 640px+: 2-column Stories & Method grids, horizontal footer */
+/* Responsive Breakpoints
+   -------------------------------------------------------------------------- */
 @media (min-width: 640px) {
   .stories-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -896,6 +913,14 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-field-full {
+    grid-column: 1 / -1;
+  }
+
   .footer-inner {
     flex-direction: row;
     align-items: center;
@@ -903,14 +928,12 @@ a {
   }
 }
 
-/* 840px+: 3-column Method grid on tablets */
 @media (min-width: 840px) {
   .method-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* 960px+: 2-column Hero & 3-column Stories grid */
 @media (min-width: 960px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -921,9 +944,9 @@ a {
   }
 }
 
-/* 1120px+: Full 5-column Method strip on Desktop (1280px+) */
 @media (min-width: 1120px) {
   .method-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+

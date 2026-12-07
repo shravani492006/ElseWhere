@@ -1,261 +1,443 @@
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
+const sqlite3 = require('sqlite3');
+const { open } = require('sqlite');
 
-const app = express();
 const PORT = process.env.PORT || 3000;
+const SCHEMA_PATH = path.join(__dirname, 'schema.sql');
+const DEFAULT_DB_PATH = path.join(__dirname, 'data', 'elsewhere.db');
 
-const REQUIRED_FIELDS = ['name', 'state', 'category', 'title', 'inquiry'];
+const ALLOWED_CATEGORIES = [
+  'Ancient Engineering',
+  'Living Traditions',
+  'Forgotten Kingdoms'
+];
 
-/**
- * In-memory pre-seeded dataset of 6 Indian heritage destinations.
- */
-const destinations = [
+const FIELD_RULES = {
+  name: { min: 2, max: 100 },
+  state: { min: 2, max: 60 },
+  title: { min: 4, max: 140 },
+  inquiry: { min: 10, max: 500 },
+  archaeological_clue: { min: 10, max: 1000 },
+  best_season: { min: 3, max: 120 },
+  primary_source: { min: 3, max: 200 }
+};
+
+const ALL_INPUT_FIELDS = [...Object.keys(FIELD_RULES), 'category'];
+
+const SEED_DESTINATIONS = [
   {
-    id: 1,
     name: 'Dholavira',
     state: 'Gujarat',
     category: 'Ancient Engineering',
     title: 'The Desert City That Mastered Rain',
     inquiry:
-      'How did a Bronze Age Harappan city stranded in a seasonal salt desert engineer 16+ cascading reservoirs—and leave behind a monumental 10-sign Indus script board?'
+      'How did a Bronze Age Harappan city stranded in a seasonal salt desert engineer 16+ cascading reservoirs—and leave behind a monumental 10-sign Indus script board?',
+    archaeological_clue:
+      'Excavations (1990–2005) revealed rock-cut reservoirs occupying nearly a third of the walled city, fed by dams across the seasonal Manhar and Mansar streams, plus a unique 10-character gypsum signboard near the North Gate.',
+    best_season: 'November to February',
+    primary_source: 'ASI (R.S. Bisht, Excavations at Dholavira) & UNESCO World Heritage Dossier'
   },
   {
-    id: 2,
     name: 'Sivasagar',
     state: 'Assam',
     category: 'Forgotten Kingdoms',
     title: 'Six Centuries of the Ahom Dynasty',
     inquiry:
-      'How did a Southeast Asian-rooted dynasty rule Assam for 600 years, chronicling events in Buranjis and raising royal pavilions with duck-egg and sticky-rice mortar?'
+      'How did a Southeast Asian-rooted dynasty rule Assam for 600 years, chronicling events in Buranjis and raising royal pavilions with duck-egg and sticky-rice mortar?',
+    archaeological_clue:
+      'Monuments such as Rang Ghar (1746) and Talatal Ghar were bound with organic karal mortar combining lime, powdered brick, duck eggs, black gram, and bora sticky rice alongside court Buranji chronicles.',
+    best_season: 'October to March',
+    primary_source: 'Ahom Buranji Chronicles (DHAS, Guwahati) & ASI Guwahati Circle Records'
   },
   {
-    id: 3,
     name: 'Bishnupur',
     state: 'West Bengal',
     category: 'Living Traditions',
     title: 'Stories Fired in Alluvial Clay',
     inquiry:
-      'Without local stone quarries, how did Malla-era artisans turn fired river clay into intricate temple facades blending Ramayana epics with 17th-century river trade?'
+      'Without local stone quarries, how did Malla-era artisans turn fired river clay into intricate temple facades blending Ramayana epics with 17th-century river trade?',
+    archaeological_clue:
+      'Built over laterite cores faced with carved, low-fired terracotta plaques, temples like Jor Bangla (1655) depict mythological battles alongside Portuguese river boats, hunting parties, and daily rural life.',
+    best_season: 'November to February',
+    primary_source: 'ASI Kolkata Circle Monument Monographs & IGNCA Terracotta Archive'
   },
   {
-    id: 4,
     name: 'Chitradurga Fort',
     state: 'Karnataka',
-    category: 'Ancient Engineering / Forgotten Kingdoms',
+    category: 'Forgotten Kingdoms',
     title: 'Seven Walls Woven into Granite',
     inquiry:
-      'How did Nayaka military builders weave seven concentric defensive walls and interconnected rainwater harvesting tanks directly into natural granite boulders?'
+      'How did Nayaka military builders weave seven concentric defensive walls and interconnected rainwater harvesting tanks directly into natural granite boulders?',
+    archaeological_clue:
+      'Expanded between the 15th and 18th centuries under the Nayakas of Chitradurga, the hill fortress links 19 gateways and 35 secret passages to rock-cut tanks calibrated so overflow from upper ridges fills lower cisterns.',
+    best_season: 'September to February',
+    primary_source: 'Epigraphia Carnatica (Chitradurga Inscriptions) & ASI Bengaluru Circle Surveys'
   },
   {
-    id: 5,
     name: 'Majuli',
     state: 'Assam',
     category: 'Living Traditions',
     title: 'A Shifting Island of Masks & Satras',
     inquiry:
-      'How do Neo-Vaishnavite Satras and bamboo mukha mask-makers keep centuries-old performance lineages alive on a river island reshaped every monsoon?'
+      'How do Neo-Vaishnavite Satras and bamboo mukha mask-makers keep centuries-old performance lineages alive on a river island reshaped every monsoon?',
+    archaeological_clue:
+      'Rooted in the 15th–16th century Bhakti movement of Srimanta Sankardev, Samaguri Satra artisans still weave split bamboo frames coated in alluvial clay (kumar mati) and cow dung for Bhaona dance-dramas.',
+    best_season: 'November to March',
+    primary_source: 'IGNCA Intangible Cultural Heritage Inventory & Sangeet Natak Akademi'
   },
   {
-    id: 6,
     name: 'Khasi & Jaintia Hills',
     state: 'Meghalaya',
-    category: 'Living Traditions / Ancient Engineering',
+    category: 'Ancient Engineering',
     title: 'Bridges Grown, Never Quarried',
     inquiry:
-      'How do Khasi and Jaintia villagers guide aerial Ficus elastica roots across steep gorges—creating living suspension bridges that strengthen with every monsoon?'
+      'How do Khasi and Jaintia villagers guide aerial Ficus elastica roots across steep gorges—creating living suspension bridges that strengthen with every monsoon?',
+    archaeological_clue:
+      'Known locally as Jingkieng Jri, aerial rubber-fig roots are guided through hollowed betel-nut trunks and interwoven over 15–30 years; through inosculation, living wood fuses under load rather than rotting in extreme rain.',
+    best_season: 'October to April',
+    primary_source: 'UNESCO Tentative List Dossier (Jingkieng Jri Cultural Landscapes)'
   }
 ];
 
-let nextId = destinations.length + 1;
-
-/**
- * Parse a route parameter into a strictly positive integer ID.
- * Returns null if the value is not a valid positive integer string.
- */
-function parseDestinationId(rawId) {
-  if (!/^\d+$/.test(rawId)) {
+function parsePositiveId(rawId) {
+  if (!/^\d+$/.test(String(rawId))) {
     return null;
   }
-  const parsed = Number(rawId);
-  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+  const id = Number(rawId);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-/**
- * Locate the index of a destination by route ID parameter.
- */
-function findDestinationIndex(rawId) {
-  const id = parseDestinationId(rawId);
-  if (id === null) {
-    return -1;
-  }
-  return destinations.findIndex((item) => item.id === id);
-}
-
-/**
- * Check whether value is a non-null plain JSON object.
- */
 function isPlainObject(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 /**
- * Validate required string fields on a POST payload and return missing keys.
+ * Validate destination fields before INSERT (requireAll = true) or UPDATE (requireAll = false).
+ * Returns { errors: string[], data: object }.
  */
-function findMissingFields(body) {
+function validateDestinationPayload(body, { requireAll }) {
   if (!isPlainObject(body)) {
-    return [...REQUIRED_FIELDS];
+    return { errors: ['Request body must be a JSON object'], data: {} };
   }
-  return REQUIRED_FIELDS.filter(
-    (field) => typeof body[field] !== 'string' || body[field].trim() === ''
-  );
+
+  const errors = [];
+  const data = {};
+
+  for (const field of ALL_INPUT_FIELDS) {
+    const hasField = Object.prototype.hasOwnProperty.call(body, field);
+    if (!hasField) {
+      if (requireAll) {
+        errors.push(`Field "${field}" is required`);
+      }
+      continue;
+    }
+
+    const rawValue = body[field];
+    if (typeof rawValue !== 'string') {
+      errors.push(`Field "${field}" must be a string`);
+      continue;
+    }
+
+    const trimmed = rawValue.trim();
+    if (trimmed === '') {
+      errors.push(`Field "${field}" cannot be empty`);
+      continue;
+    }
+
+    if (field === 'category') {
+      if (!ALLOWED_CATEGORIES.includes(trimmed)) {
+        errors.push(
+          `Field "category" must be one of: ${ALLOWED_CATEGORIES.join(', ')}`
+        );
+      } else {
+        data.category = trimmed;
+      }
+      continue;
+    }
+
+    const { min, max } = FIELD_RULES[field];
+    if (trimmed.length < min || trimmed.length > max) {
+      errors.push(
+        `Field "${field}" must be between ${min} and ${max} characters`
+      );
+    } else {
+      data[field] = trimmed;
+    }
+  }
+
+  if (!requireAll && Object.keys(data).length === 0 && errors.length === 0) {
+    errors.push(
+      `Provide at least one field to update: ${ALL_INPUT_FIELDS.join(', ')}`
+    );
+  }
+
+  return { errors, data };
 }
 
 /**
- * Extract and validate updatable fields from a PUT payload.
+ * Express validation middleware factory for POST and PUT routes.
  */
-function parseUpdatePayload(body) {
-  if (!isPlainObject(body)) {
-    return { error: 'Request body must be a JSON object' };
-  }
-
-  const updates = {};
-  for (const field of REQUIRED_FIELDS) {
-    if (Object.prototype.hasOwnProperty.call(body, field)) {
-      if (typeof body[field] !== 'string' || body[field].trim() === '') {
-        return { error: `Field "${field}" must be a non-empty string` };
-      }
-      updates[field] = body[field].trim();
+function requireValidDestination({ requireAll }) {
+  return (req, res, next) => {
+    const { errors, data } = validateDestinationPayload(req.body, { requireAll });
+    if (errors.length > 0) {
+      return res.status(400).json({
+        error: 'Validation failed',
+        details: errors
+      });
     }
-  }
-
-  if (Object.keys(updates).length === 0) {
-    return {
-      error: `Provide at least one updatable field: ${REQUIRED_FIELDS.join(', ')}`
-    };
-  }
-
-  return { updates };
+    req.validatedDestination = data;
+    return next();
+  };
 }
 
-app.use(express.json());
+/**
+ * Open SQLite database, execute schema.sql, and seed initial data only if table is empty.
+ */
+async function initDatabase(dbPath = DEFAULT_DB_PATH) {
+  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
-// Handle malformed JSON bodies with a consistent JSON 400 response.
-app.use((err, req, res, next) => {
-  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
-    return res.status(400).json({ error: 'Invalid JSON payload' });
+  const db = await open({
+    filename: dbPath,
+    driver: sqlite3.Database
+  });
+
+  const schemaSql = fs.readFileSync(SCHEMA_PATH, 'utf8');
+  await db.exec(schemaSql);
+
+  const row = await db.get('SELECT COUNT(*) AS count FROM destinations');
+  if (row.count === 0) {
+    await db.exec('BEGIN TRANSACTION');
+    try {
+      const insertSql = `
+        INSERT INTO destinations (
+          name, state, category, title, inquiry,
+          archaeological_clue, best_season, primary_source
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      `;
+      for (const item of SEED_DESTINATIONS) {
+        await db.run(insertSql, [
+          item.name,
+          item.state,
+          item.category,
+          item.title,
+          item.inquiry,
+          item.archaeological_clue,
+          item.best_season,
+          item.primary_source
+        ]);
+      }
+      await db.exec('COMMIT');
+    } catch (err) {
+      await db.exec('ROLLBACK');
+      throw err;
+    }
   }
-  return next(err);
-});
 
-// Root API metadata endpoint
-app.get('/', (req, res) => {
-  res.status(200).json({
-    service: 'ELSEWHERE Cultural Discovery API',
-    level: 'Level 2: Single Resource CRUD',
-    resource: '/api/destinations',
-    endpoints: {
-      list: 'GET /api/destinations?category=engineering',
-      getById: 'GET /api/destinations/:id',
-      create: 'POST /api/destinations',
-      update: 'PUT /api/destinations/:id',
-      remove: 'DELETE /api/destinations/:id'
+  return db;
+}
+
+/**
+ * Build configured Express application backed by the given SQLite connection.
+ */
+function createApp(db) {
+  const app = express();
+  app.use(express.json());
+
+  app.use((err, req, res, next) => {
+    if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+      return res.status(400).json({ error: 'Invalid JSON payload' });
+    }
+    return next(err);
+  });
+
+  // GET /api/destinations (optional ?category= filter)
+  app.get('/api/destinations', async (req, res, next) => {
+    try {
+      const { category } = req.query;
+      if (typeof category === 'string' && category.trim() !== '') {
+        const trimmed = category.trim();
+        if (!ALLOWED_CATEGORIES.includes(trimmed)) {
+          return res.status(400).json({
+            error: 'Invalid category filter',
+            allowed: ALLOWED_CATEGORIES
+          });
+        }
+        const filtered = await db.all(
+          'SELECT * FROM destinations WHERE category = ? ORDER BY id ASC',
+          [trimmed]
+        );
+        return res.status(200).json(filtered);
+      }
+
+      const all = await db.all('SELECT * FROM destinations ORDER BY id ASC');
+      return res.status(200).json(all);
+    } catch (err) {
+      return next(err);
     }
   });
-});
 
-// 1. GET /api/destinations (with optional ?category= query filter)
-app.get('/api/destinations', (req, res) => {
-  const { category } = req.query;
-  if (typeof category === 'string' && category.trim() !== '') {
-    const query = category.trim().toLowerCase();
-    const filtered = destinations.filter((item) =>
-      item.category.toLowerCase().includes(query)
-    );
-    return res.status(200).json(filtered);
-  }
-  return res.status(200).json(destinations);
-});
-
-// 2. GET /api/destinations/:id
-app.get('/api/destinations/:id', (req, res) => {
-  const index = findDestinationIndex(req.params.id);
-  if (index === -1) {
-    return res.status(404).json({ error: 'Destination not found' });
-  }
-  return res.status(200).json(destinations[index]);
-});
-
-// 3. POST /api/destinations
-app.post('/api/destinations', (req, res) => {
-  const missing = findMissingFields(req.body);
-  if (missing.length > 0) {
-    return res.status(400).json({
-      error: 'Missing or invalid required fields',
-      missing
-    });
-  }
-
-  const created = {
-    id: nextId++,
-    name: req.body.name.trim(),
-    state: req.body.state.trim(),
-    category: req.body.category.trim(),
-    title: req.body.title.trim(),
-    inquiry: req.body.inquiry.trim()
-  };
-
-  destinations.push(created);
-  return res.status(201).json(created);
-});
-
-// 4. PUT /api/destinations/:id
-app.put('/api/destinations/:id', (req, res) => {
-  const index = findDestinationIndex(req.params.id);
-  if (index === -1) {
-    return res.status(404).json({ error: 'Destination not found' });
-  }
-
-  const { error, updates } = parseUpdatePayload(req.body);
-  if (error) {
-    return res.status(400).json({ error });
-  }
-
-  destinations[index] = {
-    ...destinations[index],
-    ...updates
-  };
-
-  return res.status(200).json(destinations[index]);
-});
-
-// 5. DELETE /api/destinations/:id
-app.delete('/api/destinations/:id', (req, res) => {
-  const index = findDestinationIndex(req.params.id);
-  if (index === -1) {
-    return res.status(404).json({ error: 'Destination not found' });
-  }
-
-  const [deleted] = destinations.splice(index, 1);
-  return res.status(200).json({
-    message: 'Destination deleted',
-    deleted
+  // GET /api/destinations/:id
+  app.get('/api/destinations/:id', async (req, res, next) => {
+    try {
+      const id = parsePositiveId(req.params.id);
+      if (id === null) {
+        return res.status(404).json({ error: 'Destination not found' });
+      }
+      const row = await db.get('SELECT * FROM destinations WHERE id = ?', [id]);
+      if (!row) {
+        return res.status(404).json({ error: 'Destination not found' });
+      }
+      return res.status(200).json(row);
+    } catch (err) {
+      return next(err);
+    }
   });
-});
 
-// Global JSON 404 fallback for unknown routes
-app.use((req, res) => {
-  res.status(404).json({ error: 'Route not found' });
-});
+  // POST /api/destinations
+  app.post(
+    '/api/destinations',
+    requireValidDestination({ requireAll: true }),
+    async (req, res, next) => {
+      try {
+        const d = req.validatedDestination;
+        const result = await db.run(
+          `INSERT INTO destinations (
+            name, state, category, title, inquiry,
+            archaeological_clue, best_season, primary_source
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            d.name,
+            d.state,
+            d.category,
+            d.title,
+            d.inquiry,
+            d.archaeological_clue,
+            d.best_season,
+            d.primary_source
+          ]
+        );
+        const created = await db.get(
+          'SELECT * FROM destinations WHERE id = ?',
+          [result.lastID]
+        );
+        return res.status(201).json(created);
+      } catch (err) {
+        return next(err);
+      }
+    }
+  );
 
-// Global JSON 500 fallback
-app.use((err, req, res, next) => {
-  res.status(500).json({ error: 'Internal server error' });
-});
+  // PUT /api/destinations/:id
+  app.put(
+    '/api/destinations/:id',
+    requireValidDestination({ requireAll: false }),
+    async (req, res, next) => {
+      try {
+        const id = parsePositiveId(req.params.id);
+        if (id === null) {
+          return res.status(404).json({ error: 'Destination not found' });
+        }
+
+        const existing = await db.get(
+          'SELECT * FROM destinations WHERE id = ?',
+          [id]
+        );
+        if (!existing) {
+          return res.status(404).json({ error: 'Destination not found' });
+        }
+
+        const updates = req.validatedDestination;
+        const keys = Object.keys(updates);
+        const setClause = keys.map((key) => `${key} = ?`).join(', ');
+        const values = [...keys.map((key) => updates[key]), id];
+
+        await db.run(
+          `UPDATE destinations SET ${setClause} WHERE id = ?`,
+          values
+        );
+        const updated = await db.get(
+          'SELECT * FROM destinations WHERE id = ?',
+          [id]
+        );
+        return res.status(200).json(updated);
+      } catch (err) {
+        return next(err);
+      }
+    }
+  );
+
+  // DELETE /api/destinations/:id
+  app.delete('/api/destinations/:id', async (req, res, next) => {
+    try {
+      const id = parsePositiveId(req.params.id);
+      if (id === null) {
+        return res.status(404).json({ error: 'Destination not found' });
+      }
+
+      const existing = await db.get(
+        'SELECT * FROM destinations WHERE id = ?',
+        [id]
+      );
+      if (!existing) {
+        return res.status(404).json({ error: 'Destination not found' });
+      }
+
+      await db.run('DELETE FROM destinations WHERE id = ?', [id]);
+      return res.status(200).json({
+        message: 'Destination deleted',
+        deleted: existing
+      });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // Unknown API endpoints always return JSON 404
+  app.use('/api', (req, res) => {
+    res.status(404).json({ error: 'API route not found' });
+  });
+
+  // Serve responsive frontend from public/ (same origin -> zero CORS)
+  app.use(express.static(path.join(__dirname, 'public')));
+
+  // Fallback for unknown non-API routes
+  app.use((req, res) => {
+    res.status(404).json({ error: 'Route not found' });
+  });
+
+  // Global JSON 500 error handler
+  app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({ error: 'Internal server error' });
+  });
+
+  return app;
+}
+
+async function startServer() {
+  const dbPath = process.env.DB_PATH || DEFAULT_DB_PATH;
+  const db = await initDatabase(dbPath);
+  const app = createApp(db);
+  const server = app.listen(PORT, () => {
+    console.log(`ELSEWHERE full-stack app listening on http://localhost:${PORT}`);
+  });
+  return { app, db, server };
+}
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`ELSEWHERE API listening on http://localhost:${PORT}`);
+  startServer().catch((err) => {
+    console.error('Failed to start ELSEWHERE server:', err);
+    process.exit(1);
   });
 }
 
-module.exports = app;
-
+module.exports = {
+  ALLOWED_CATEGORIES,
+  FIELD_RULES,
+  initDatabase,
+  createApp,
+  validateDestinationPayload
+};
