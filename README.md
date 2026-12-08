@@ -4,7 +4,7 @@ An authenticated, user-scoped cultural discovery and personal heritage fieldbook
 
 ## Live Demo
 
-- **Live URL:** _Add your Render deployment URL here (e.g., `https://elsewhere-capstone.onrender.com`)_
+- **Live URL:** https://elsewhere-uq33.onrender.com/
 - **Sample Explorer Account:** Click **"Load Sample Explorer Account"** on the sign-in screen (or sign in as `explorer@elsewhere.in` / `ExploreIndia2026!`) to test with a pre-seeded fieldbook immediately.
 
 ---
