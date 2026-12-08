@@ -1,16 +1,25 @@
--- ELSEWHERE Relational Database Schema (SQLite)
--- Defines the destinations table with strict NOT NULL and CHECK constraints.
+-- ELSEWHERE Capstone PostgreSQL Schema (Level 4)
+-- Auto-executed on server startup so cloud deployment requires zero manual SQL steps.
 
-CREATE TABLE IF NOT EXISTS destinations (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL CHECK (length(trim(name)) BETWEEN 2 AND 100),
-  state TEXT NOT NULL CHECK (length(trim(state)) BETWEEN 2 AND 60),
-  category TEXT NOT NULL CHECK (category IN ('Ancient Engineering', 'Living Traditions', 'Forgotten Kingdoms')),
-  title TEXT NOT NULL CHECK (length(trim(title)) BETWEEN 4 AND 140),
-  inquiry TEXT NOT NULL CHECK (length(trim(inquiry)) BETWEEN 10 AND 500),
-  archaeological_clue TEXT NOT NULL CHECK (length(trim(archaeological_clue)) BETWEEN 10 AND 1000),
-  best_season TEXT NOT NULL CHECK (length(trim(best_season)) BETWEEN 3 AND 120),
-  primary_source TEXT NOT NULL CHECK (length(trim(primary_source)) BETWEEN 3 AND 200),
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS fieldbook_entries (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  destination_name TEXT NOT NULL,
+  state TEXT NOT NULL,
+  category TEXT NOT NULL CHECK (category IN ('Ancient Engineering', 'Living Traditions', 'Forgotten Kingdoms')),
+  visit_status TEXT NOT NULL DEFAULT 'Want to Visit' CHECK (visit_status IN ('Want to Visit', 'Researched', 'Visited')),
+  inquiry TEXT NOT NULL,
+  personal_notes TEXT,
+  best_season TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_fieldbook_user_id ON fieldbook_entries(user_id);

@@ -2,7 +2,5 @@
 .DS_Store
 Thumbs.db
 node_modules/
-data/*.db
-data/*.db-journal
-data/*.db-wal
+data/
 .env
